@@ -1,0 +1,11 @@
+.venv/
+.venv-wsl/
+__pycache__/
+*.egg-info/
+
+# research data
+/data/
+
+# API keys and secrets
+.env
+.env.*
