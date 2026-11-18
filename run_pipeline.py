@@ -10,6 +10,7 @@ def main():
     modules = [
         "taiwan_magnet.data.download_fugle",
         "taiwan_magnet.data.build_datasets",
+        "taiwan_magent.data.validate_data"
     ]
 
     for module in modules:
