@@ -26,9 +26,14 @@ def validate_indices_and_columns(dfs):
 
 
 def validate_missing_value(dfs):
+    reference = dfs['close']
     results = {
-        'values_positivity': all(((df > 0) | df.isna()).all().all() for df in dfs.values()),
-        'high_low': ((dfs['high'] >= dfs['low']) | dfs['high'].isna() | dfs['low'].isna()).all().all()
+        'identical_missing_values': all(
+            df.isna().sum().equals(reference.isna().sum()) and
+            df.isna().index.equals(reference.isna().index) and
+            df.isna().equals(reference.isna())
+            for df in dfs.values()
+        )
     }
     return results
 
