@@ -1,10 +1,11 @@
 import pandas as pd
 from pathlib import Path
+from datetime import time
 
 ROOT = Path(__file__).resolve().parents[3]
 PROCESSED = ROOT / 'data' / 'processed'
 SELECTED = ROOT / 'data' / 'selected'
-MAX_MISSING_RATE = 0.25
+MAX_MISSING_RATE = 0.1
 
 def select_universe(max_rate:float)->dict:
     '''
@@ -28,10 +29,18 @@ def select_universe(max_rate:float)->dict:
     file.stem: pd.read_parquet(file)
     for file in PROCESSED.glob('*.parquet')
 }
-    
     reference = dfs['close']
-    indices = list()
 
+    # --- Filter out observations after 13:30, which is the market closing time (see notebooks 01) ---
+    last_time_allowed = time(13,30)
+    print(f'Filtering out illegal observations by time. Last time allowed: {last_time_allowed}')
+    time_mask = reference.index.time <= last_time_allowed |
+    dfs = {key: df.iloc[time_mask] for key, df in dfs.items()}
+    
+    # --- Select stocks from the time-filtered dataframes, by maximum rate of legal (within market hours) missing values --- 
+    print('Selecting stocks by missing values rate: maximum {MAX_MISSING_RATE}')
+    reference = dfs['close'] # redefine 'refernce' to be the new filtered dataframes
+    indices = list()
     for col in reference.columns:
         missing_rate = reference[col].isna().sum() / reference.shape[0]
         if missing_rate <= max_rate:
