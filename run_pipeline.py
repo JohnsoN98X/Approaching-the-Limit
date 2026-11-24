@@ -11,7 +11,8 @@ def main():
         "taiwan_magnet.data.download_fugle",
         "taiwan_magnet.data.build_datasets",
         "taiwan_magnet.data.validate_data",
-        "taiwan_magnet.data.select_universe"
+        "taiwan_magnet.data.select_universe",
+        "taiwan_magnet.data.filter_abnormal_data"
     ]
 
     for module in modules:

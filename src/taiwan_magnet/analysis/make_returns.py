@@ -18,7 +18,7 @@ def make_returns(df:pd.DataFrame, log:bool=False)->pd.DataFrame:
         DataFrame containing simple or logarithmic returns.
     """
 
-    returns = df.pct_change(fill_method='None')
+    returns = df.pct_change(fill_method=None)
     if log:
         return np.log(returns+1)
     return returns
