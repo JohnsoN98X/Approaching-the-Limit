@@ -1,7 +1,7 @@
 import pandas as pd
 import statsmodels.formula.api as smf
 
-def run_clustered_stocks(dataframes:list, names:list):
+def test_clustered_stocks(dataframes:list, names:list):
     """
     Tests equality of variances across groups using OLS with
     stock-level cluster-robust standard errors.
@@ -32,7 +32,7 @@ def run_clustered_stocks(dataframes:list, names:list):
             cov_kwds={'groups': df['stock']}, # set the clusters
             use_t = True
         )
-        outputs[name] = results.summary()
+        outputs[name] = results
         f_pval = results.f_pvalue
         if f_pval<=0.05:
             print('Significant Results - Reject H0')
@@ -41,4 +41,4 @@ def run_clustered_stocks(dataframes:list, names:list):
         print(results.fvalue)
         print(results.f_pvalue)
         print()
-        return outputs
+    return outputs
