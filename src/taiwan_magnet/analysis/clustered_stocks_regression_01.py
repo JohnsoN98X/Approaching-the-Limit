@@ -1,0 +1,40 @@
+import pandas as pd
+import statsmodels.formula.api as smf
+
+def run_regression_clustered_stocks(dataframes:list, names:list):
+    """
+    Estimates OLS regressions of squared deviations on distance
+    from the previous trading day's closing price, using
+    stock-level cluster-robust standard errors.
+
+    Parameters
+    ----------
+    dataframes : list of pd.DataFrame
+        DataFrames containing 'sq_dev', 'distance', and 'stock' columns.
+    names : list of str
+        Names corresponding to each DataFrame.
+
+    Returns
+    -------
+    outputs : dict
+        Dictionary mapping each name to its fitted regression
+        results object, including coefficients, clustered standard
+        errors, p-values, and other regression statistics.
+    """
+    outputs = {}
+
+    for df, name in zip(dataframes, names):
+        print(f'Estimating {name}')
+        model2 = smf.ols(
+                formula = 'sq_dev ~ distance',
+                data = df
+            )
+
+        results = model2.fit(
+                cov_type='cluster',
+                cov_kwds={'groups': df['stock']},
+                use_t=True
+            )
+        outputs[name] = results
+
+    return outputs

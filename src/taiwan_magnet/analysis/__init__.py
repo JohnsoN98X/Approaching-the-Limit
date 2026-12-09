@@ -2,3 +2,8 @@ from .group_by_distance import group_by_distance
 from .distance_from_limit import distance_from_limit
 from .make_returns import make_returns
 from .clustered_stocks import test_clustered_stocks
+from .make_output_df import summarize_outputs
+from .clustered_stocks_regression_01 import run_regression_clustered_stocks
+from .squared_distance_regression_02 import run_squared_distance_regression
+from .returns_distance_regression import returns_distance_regression
+from .returns_sq_distance_regression import returns_squared_distance_regression
