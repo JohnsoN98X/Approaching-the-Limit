@@ -1,4 +1,5 @@
 import pandas as pd
+import numpy as np
 import statsmodels.formula.api as smf
 
 def returns_distance_regression(dataframes:list, names:list):
@@ -25,6 +26,20 @@ def returns_distance_regression(dataframes:list, names:list):
     outputs = {}
 
     for df, name in zip(dataframes, names):
+
+        stock_clusters = pd.factorize(
+            df['stock']
+        )[0]
+
+        date_clusters = pd.factorize(
+            df['datetime'].dt.normalize()
+        )[0]
+
+        clusters = np.column_stack([
+            stock_clusters,
+            date_clusters
+        ])
+
         print(f'Estimating {name}')
         model_04 = smf.ols(
             formula = 'returns ~ distance_t1',
@@ -33,7 +48,7 @@ def returns_distance_regression(dataframes:list, names:list):
 
         results = model_04.fit(
             cov_type='cluster',
-            cov_kwds = {'groups': df['stock']},
+            cov_kwds = {'groups': clusters},
             use_t = True
         )
         outputs[name] = results
