@@ -10,3 +10,4 @@ from .returns_sq_distance_regression import returns_squared_distance_regression
 from .test_stationarity import test_stationarity
 from .distance_autoregression import distance_autoregression
 from .squared_distance_autoregression import squared_distance_autoregression
+from .standardize_coefficients import standard_coefficients
