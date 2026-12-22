@@ -1,1 +1,1 @@
-from .model07 import model07_multivariable
+from .clustered_regression import two_way_clustered_regression

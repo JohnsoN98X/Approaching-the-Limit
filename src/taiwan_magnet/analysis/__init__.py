@@ -11,3 +11,4 @@ from .test_stationarity import test_stationarity
 from .distance_autoregression import distance_autoregression
 from .squared_distance_autoregression import squared_distance_autoregression
 from .standardize_coefficients import standard_coefficients
+from .plot_coefficients import plot_coefficients

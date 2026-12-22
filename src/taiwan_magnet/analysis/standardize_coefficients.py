@@ -47,6 +47,10 @@ def standard_coefficients(x:pd.DataFrame, y:pd.Series,
     All effects are interpreted holding other explanatory variables
     constant.
     """
+
+    if isinstance(y, pd.DataFrame):
+        y = y.squeeze()
+
     x_std = x.std()
     y_std = y.std()
 
