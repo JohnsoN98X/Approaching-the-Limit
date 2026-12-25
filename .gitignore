@@ -5,6 +5,7 @@ __pycache__/
 
 # research data
 /data/
+/documentation/
 
 # API keys and secrets
 .env
