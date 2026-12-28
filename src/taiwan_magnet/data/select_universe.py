@@ -38,7 +38,8 @@ def select_universe(max_rate:float)->dict:
     dfs = {key: df.iloc[time_mask] for key, df in dfs.items()}
     
     # --- Select stocks from the time-filtered dataframes, by maximum rate of legal (within market hours) missing values --- 
-    print(f'Selecting stocks by missing values rate: maximum {max_rate}')    reference = dfs['close'] # redefine 'refernce' to be the new filtered dataframes
+    print(f'Selecting stocks by missing values rate: maximum {max_rate}')
+    reference = dfs['close'] # redefine 'refernce' to be the new filtered dataframes
     indices = list()
     for col in reference.columns:
         missing_rate = reference[col].isna().sum() / reference.shape[0]
