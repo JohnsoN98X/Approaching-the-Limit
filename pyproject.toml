@@ -10,7 +10,12 @@ dependencies = [
     "pandas>=2.2,<3",
     "numpy>=1.26,<3",
     "pyarrow",
-    "requests"
+    "requests",
+    "statsmodels",
+    "scipy",
+    "joblib",
+    "matplotlib",
+    "seaborn"
 ]
 
 [project.optional-dependencies]
