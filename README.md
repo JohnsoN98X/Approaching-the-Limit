@@ -1,4 +1,4 @@
-# Approaching the Limit
+    # Approaching the Limit
 
 **Intraday market dynamics near the daily price limit on the Taiwan Stock Exchange**
 
@@ -9,11 +9,11 @@ Do daily price limits attract prices? Under the "magnet effect" hypothesis, trad
 ## Main findings
 
 - **No evidence of a magnet effect near the limits.** As the price approaches the limit, the expected 5-minute return tends to shift away from it, also after controlling for the previous return, volume, volatility and liquidity.
-- **The effect is very small.** The return models explain less than 2% of the variation, and part of the pattern may be mechanical.
+- **The estimated effect is small.** The return models explain less than 2% of the variation in returns. Part of the rejection pattern may be mechanical.
 - **Volatility and volume are non-linear in the distance.** Both rise as the price moves away from the previous close, peak before the limit, and then decline.
-- **Short-term reversal is the strongest predictor** of the next return.
+- **The previous return is the strongest explanatory variable**, reflecting short-term reversal.
 
-![Predicted standard deviation of returns by distance](figures/nb04_model_v3_rms_deviation.png)
+![Predicted RMS deviation of returns by distance](figures/nb04_model_v3_rms_deviation.png)
 
 ## Method
 
@@ -32,6 +32,7 @@ Do daily price limits attract prices? Under the "magnet effect" hypothesis, trad
 | `notebooks/05` | Multivariable models of returns and volume |
 | `figures/` | Figures of the paper, and the scripts that create them |
 | `Approaching_the_Limit_Part_1.pdf` | The working paper |
+| `sample_stocks.csv` | Original stock universe and final sample membership |
 
 ## Running the project
 
@@ -50,7 +51,7 @@ python figures/scripts/nb04_figures.py
 python figures/scripts/nb05_figures.py
 ```
 
-The stock list and date range are fixed at the first download, so a new download may give somewhat different results. The notebooks require a machine with a large amount of memory.
+The original sample covers May 23, 2023 to November 16, 2026. The original stock universe and final sample membership are documented in `sample_stocks.csv`. Rerunning the pipeline may produce a different sample because the download date and available stocks may change. The notebooks require a machine with a large amount of memory.
 
 ## Limitations
 

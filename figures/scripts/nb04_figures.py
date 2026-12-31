@@ -3,7 +3,7 @@ Paper versions of three figures from notebook 04 (04_descriptive_analysis.ipynb)
 
 - nb04_mean_returns_by_distance.png: average return by distance from the previous close.
 - nb04_std_returns_by_distance.png: standard deviation of returns by distance.
-- nb04_model_v3_rms_deviation.png: standard deviation predicted by Model 3 (V3 in the paper).
+- nb04_model_v3_rms_deviation.png: RMS deviation predicted by Model 3 (V3 in the paper).
 '''
 
 import numpy as np
@@ -95,7 +95,7 @@ def plot_model_v3(outputs: dict) -> None:
         ax.fill_between(xticks * 100, ci[:, 0], ci[:, 1], color=color, alpha=.3, lw=0)
 
     ax.set_xlabel('Distance from the previous close (%)')
-    ax.set_ylabel('Predicted standard deviation (%)')
+    ax.set_ylabel('Predicted RMS deviation (%)')    
     ax.grid(ls='--', alpha=.8)
     ax.legend(edgecolor='none', framealpha=1, loc='lower right')
     save_figure(fig, 'nb04_model_v3_rms_deviation')
