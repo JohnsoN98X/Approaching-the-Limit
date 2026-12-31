@@ -1,4 +1,5 @@
-    # Approaching the Limit
+
+# Approaching the Limit
 
 **Intraday market dynamics near the daily price limit on the Taiwan Stock Exchange**
 
@@ -58,3 +59,12 @@ The original sample covers May 23, 2023 to November 16, 2026. The original stock
 - The stock list includes only stocks listed when the data were downloaded (survivorship bias).
 - The previous close is used as a proxy for the official reference price.
 - The results are statistical associations, not causal effects, and do not account for trading costs.
+
+## License
+
+- **Source code and notebook code:** MIT License.
+  See [LICENSE](LICENSE).
+- **Research paper, figures and notebook narrative:**
+  [Creative Commons Attribution 4.0 International (CC BY 4.0)](https://creativecommons.org/licenses/by/4.0/).
+- **Market data:** Not included in the repository.
+  Third-party data remains subject to the provider's terms of use.
