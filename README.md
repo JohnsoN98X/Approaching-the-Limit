@@ -1,7 +1,7 @@
 
 # Approaching the Limit
 
-**Intraday market dynamics near the daily price limit on the Taiwan Stock Exchange**
+**Intraday market dynamics near the daily price limit on the Taiwan Stock Exchange**  
 *Independent research | Working paper | December 2026*
 
 Do daily price limits attract prices? Under the "magnet effect" hypothesis, traders rush to trade as the price approaches the limit and push it further towards it. This project tests the hypothesis on 5-minute data for 344 Taiwanese stocks (May 2023 – November 2026), under the 10% limit.
