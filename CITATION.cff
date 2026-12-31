@@ -1,0 +1,9 @@
+cff-version: 1.2.0
+message: "If you use this research, please cite it as follows."
+title: "Approaching the Limit: Empirical Analysis of Intraday Market Dynamics in the Taiwan Stock Markeא"
+type: software
+authors:
+  - given-names: "Yehonatan Zvi"
+    family-names: "Dror"
+repository-code: "https://github.com/JohnsoN98X/Approaching-the-Limit"
+date-released: 2026-12-31
